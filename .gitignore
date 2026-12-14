@@ -1,0 +1,7 @@
+# Build outputs (rebuilt from src/, too large for git)
+dist/
+build/
+*.spec
+__pycache__/
+nv_zeeman_figures/
+.DS_Store

@@ -1,0 +1,36 @@
+# Builds "NV Zeeman Interactive.exe" on a GitHub-hosted Windows machine.
+# Runs on every push to main, or manually from the Actions tab ("Run workflow").
+name: Build Windows exe
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install numpy scipy matplotlib pyinstaller
+
+      - name: Build exe
+        run: >
+          python -m PyInstaller --noconfirm --onefile --windowed
+          --name "NV Zeeman Interactive"
+          --paths src
+          --hidden-import nv_zeeman_simulation
+          --hidden-import matplotlib.backends.backend_tkagg
+          src/nv_zeeman_interactive.py
+
+      - name: Upload exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: NV-Zeeman-Interactive-Windows
+          path: dist/NV Zeeman Interactive.exe
