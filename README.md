@@ -72,7 +72,7 @@ $$H/h = D S_z^2 + E (S_x^2 - S_y^2) + \gamma_e (B_x S_x + B_y S_y + B_z S_z)$$
 
 | Parameter | Value |
 |---|---|
-| Zero-field splitting, D | 2877 MHz |
+| Zero-field splitting, D | 2870 MHz (room temperature; about 2877 MHz at low temperature) |
 | Strain parameter, E | 0 MHz |
 | Electron gyromagnetic ratio, γₑ | 28.025 GHz/T |
 
@@ -84,7 +84,7 @@ To change them, edit the constants near the top of `src/nv_zeeman_simulation.py`
   If the field points against that axis, m_s = −1 is the upper level and m_s = +1 the lower.
   When the field is nearly perpendicular to the axis, the states mix and the labels are only nominal.
 - **High fields:** f₋ and f₊ are measured from the lowest level. For a field along an NV
-  axis, the levels cross at about 102.7 mT. Above that the lowest level is no longer
+  axis, the levels cross at about 102.4 mT. Above that the lowest level is no longer
   m_s = 0, so f₋ and f₊ are not the usual m_s = 0 → ±1 transitions.
 - **Not included:** hyperfine structure, temperature dependence, linewidths and ODMR contrast.
 

@@ -9,7 +9,7 @@ where Bx, By, Bz are the field components projected onto the NV frame.
 
 Physical parameters (room temperature)
 ──────────────────────────────────────
-  D    = 2877.0 MHz    zero-field splitting (ZFS), ground state
+  D    = 2870.0 MHz    zero-field splitting (ZFS), ground state
   E    ≈    0.0 MHz    rhombic strain parameter (0–5 MHz in real samples)
   γe   = 28025.0 MHz/T  electron gyromagnetic ratio  (g·µB/h, g ≈ 2.0028)
 
@@ -37,7 +37,7 @@ except OSError:
 
 # ── Physical constants ──────────────────────────────────────────────────────────
 
-D_GS    = 2877.0    # MHz — ground-state zero-field splitting
+D_GS    = 2870.0    # MHz — ground-state zero-field splitting
 E_GS    =    0.0    # MHz — rhombic ZFS (strain); set nonzero for strained samples
 GAMMA_E = 28025.0   # MHz/T — electron gyromagnetic ratio  (g·µB/h, g = 2.0028)
 
@@ -112,7 +112,7 @@ def odmr_frequencies(B_lab: np.ndarray, nv_axis: np.ndarray):
         f₊ = E(ms=+1) − E(ms=0)
 
     Valid for |B| well below the ground-state level anti-crossing
-    (GSLAC ≈ D / γe ≈ 102.7 mT).
+    (GSLAC ≈ D / γe ≈ 102.4 mT).
 
     Returns
     -------
