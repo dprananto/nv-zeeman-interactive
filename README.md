@@ -72,7 +72,7 @@ $$H/h = D S_z^2 + E (S_x^2 - S_y^2) + \gamma_e (B_x S_x + B_y S_y + B_z S_z)$$
 
 | Parameter | Value |
 |---|---|
-| Zero-field splitting, D | 2870 MHz (room temperature; about 2877 MHz at low temperature) |
+| Zero-field splitting, D | 2870 MHz |
 | Strain parameter, E | 0 MHz |
 | Electron gyromagnetic ratio, γₑ | 28.025 GHz/T |
 
