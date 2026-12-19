@@ -141,11 +141,15 @@ def track_levels(B_vecs: np.ndarray, nv_axis: np.ndarray) -> np.ndarray:
 
     Returns
     -------
-    energies : (N, 3) array in MHz, columns track level identity
+    energies : (N, 3) array in MHz, columns ordered ms = 0, -1, +1
+               (ms defined along +nv_axis; sweep should start at low field)
     """
     N = len(B_vecs)
     energies = np.empty((N, 3))
-    _, vecs_prev = energy_levels(B_vecs[0], nv_axis)
+    # Start from the pure spin states |0>, |-1>, |+1> (basis order: +1, 0, -1).
+    # At B = 0 the ms = +/-1 levels are degenerate, so the order returned by the
+    # eigensolver there is arbitrary and cannot be used to label them.
+    vecs_prev = np.eye(3, dtype=complex)[:, [1, 2, 0]]
 
     for i, B in enumerate(B_vecs):
         vals, vecs = energy_levels(B, nv_axis)

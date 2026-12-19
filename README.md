@@ -80,8 +80,9 @@ To change them, edit the constants near the top of `src/nv_zeeman_simulation.py`
 
 ### Limitations
 
-- **Swapped level labels:** in the energy-level plot (1), the m_s = −1 and m_s = +1 legend
-  labels are currently interchanged. The energies and ODMR frequencies are not affected.
+- **Level labels:** m_s is defined along each NV axis as drawn by the solid arrows in (7).
+  If the field points against that axis, m_s = −1 is the upper level and m_s = +1 the lower.
+  When the field is nearly perpendicular to the axis, the states mix and the labels are only nominal.
 - **High fields:** f₋ and f₊ are measured from the lowest level. For a field along an NV
   axis, the levels cross at about 102.7 mT. Above that the lowest level is no longer
   m_s = 0, so f₋ and f₊ are not the usual m_s = 0 → ±1 transitions.
